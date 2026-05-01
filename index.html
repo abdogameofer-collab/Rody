@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاجأة لرودي ❤️</title>
+    <style>
+        body {
+            margin: 0; padding: 0; display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; background: #ff758c;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; color: #fff; text-align: center;
+        }
+
+        /* ستارة البداية */
+        #curtain {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, #ff4b2b, #ff416c);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 100; cursor: pointer; transition: transform 1s ease-in-out;
+        }
+        #curtain h2 { font-size: 2rem; animation: pulse 1.5s infinite; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* الخلفية المتحركة (الداخلية) */
+        .main-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%; animation: gradientBG 15s ease infinite;
+            z-index: 1;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.2); padding: 30px; border-radius: 20px;
+            backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.3);
+            width: 85%; max-width: 450px; z-index: 10; display: none;
+        }
+
+        input {
+            padding: 12px; border-radius: 10px; border: none; width: 80%;
+            margin-bottom: 15px; text-align: center; font-size: 1.1rem;
+        }
+
+        button {
+            padding: 12px 30px; border-radius: 25px; border: none; background: #fff;
+            color: #ff758c; font-weight: bold; cursor: pointer;
+        }
+
+        .flower { position: absolute; pointer-events: none; animation: fall 7s linear infinite; z-index: 5; }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="curtain" onclick="openCurtain()">
+        <div>
+            <h2>اضغطي هنا يا جميلة.. ❤️</h2>
+            <p>(فيه مفاجأة مستنية جوه)</p>
+        </div>
+    </div>
+
+    <div class="main-bg"></div>
+
+    <div id="step1" class="card" style="display: block;">
+        <h1>مساحة خاصة ❤️</h1>
+        <p>ادخلي التاريخ المميز للمتابعة</p>
+        <input type="password" id="passInput" placeholder="يوم/شهر/سنة">
+        <br>
+        <button onclick="checkPass()">دخول</button>
+    </div>
+
+    <div id="step2" class="card">
+        <h1>إهداء خاص لأجمل وأحلى رودي في الدنيا ❤️</h1>
+        <p>أريد أن أخبركِ...</p>
+        <button onclick="showMessage()">افتحي يا حلوة ✨</button>
+    </div>
+
+    <div id="step3" class="card">
+        <h1>رسالتي لكِ 🫀</h1>
+        <p style="font-size: 1rem; text-align: justify; line-height: 1.6;">
+            أنني أحبك وسأكتب عنك حتى ينام قلبي للأبد 🫀، وسأكون الأمان الذي لا يتخلى عنك يومآ🫂 ، لقد سرقت عيناكي قلبي 👀 ، أحببتك بقلب لا يريد سوى أن تكوني له أحببت كل شيء قد جمعني معك من بداية حبي لك لليوم ❤️‍🩹 ، عندما أحببتك تأكدت أن حضي هو أجمل حض بالدنيا انتي سر سعادتي الدائمة 👩‍❤️‍👨 ، انتي أول ما افكر به قبل النوم وعندما أستيقض وبكل دقيقة تمر في خيالي أنتي فيها ✨ ، اليوم الذي ستصبحين لي سوف أحضنك كل نصف دقيقة كتعويض عن كل مرة أخبرتني فيها أنك حزينة ومنعتني المسافات من ضمك إلى قلبي 🫂، وسأخبرك في كل دقيقة أنني أحبك أكثر من قبلها 🥰. بحبك❤️🫂
+        </p>
+    </div>
+
+    <script>
+        // دالة فتح الستارة
+        function openCurtain() {
+            document.getElementById('curtain').style.transform = 'translateY(-100%)';
+            setTimeout(() => {
+                document.getElementById('curtain').style.display = 'none';
+            }, 1000);
+        }
+
+        function checkPass() {
+            var input = document.getElementById('passInput').value.trim();
+            if (input === "21/9/2010") {
+                document.getElementById('step1').style.display = 'none';
+                document.getElementById('step2').style.display = 'block';
+            } else {
+                alert("التاريخ غلط! ركزي يا رودي ❤️");
+            }
+        }
+
+        function showMessage() {
+            document.getElementById('step2').style.display = 'none';
+            document.getElementById('step3').style.display = 'block';
+        }
+
+        // مطر الورد والقلوب
+        setInterval(() => {
+            const symbols = ['🌸', '🌹', '❤️', '✨', '💖'];
+            const f = document.createElement('div');
+            f.className = 'flower';
+            f.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            f.style.left = Math.random() * 100 + 'vw';
+            f.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.body.appendChild(f);
+            setTimeout(() => f.remove(), 6000);
+        }, 300);
+    </script>
+</body>
+</html>
